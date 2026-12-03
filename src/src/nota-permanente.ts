@@ -1,17 +1,21 @@
 import * as ecs from '@8thwall/ecs'
 
 const URL_DESTINO = 'https://www.udenar.edu.co/ocara/admisiones/'
-let card: HTMLDivElement | null = null
+const ID = 'inre-nota-permanente'
 
-const crearCard = (): HTMLDivElement => {
-  if (card) return card
+const pintar = (): boolean => {
+  if (typeof document === 'undefined' || !document.body) return false
+  if (document.getElementById(ID)) return true
+
   const el = document.createElement('div')
+  el.id = ID
   el.style.position = 'fixed'
   el.style.left = '50%'
-  el.style.transform = 'translateX(-50%)'
   el.style.bottom = '24px'
-  el.style.zIndex = '2147483000'
+  el.style.transform = 'translateX(-50%)'
+  el.style.zIndex = '2147483647'
   el.style.maxWidth = '320px'
+  el.style.width = 'calc(100% - 40px)'
   el.style.padding = '14px 16px'
   el.style.borderRadius = '14px'
   el.style.background = 'rgba(20,16,32,0.94)'
@@ -25,37 +29,40 @@ const crearCard = (): HTMLDivElement => {
   const titulo = document.createElement('div')
   titulo.textContent = 'Inscríbete aquí'
   titulo.style.font = '600 16px/1.3 system-ui, sans-serif'
-  titulo.style.marginBottom = '8px'
+  titulo.style.marginBottom = '6px'
   el.appendChild(titulo)
 
   const link = document.createElement('a')
   link.href = URL_DESTINO
-  link.textContent = 'udenar.edu.co/ocara/admisiones'
   link.target = '_blank'
   link.rel = 'noopener noreferrer'
-  link.style.color = '#a78bfa'
+  link.textContent = 'udenar.edu.co/ocara/admisiones'
+  link.style.color = '#9ad0ff'
   link.style.textDecoration = 'underline'
   link.style.wordBreak = 'break-all'
   el.appendChild(link)
 
-  card = el
-  return el
+  document.body.appendChild(el)
+  return true
 }
 
-const quitarCard = () => {
-  if (card && card.parentNode) {
-    card.parentNode.removeChild(card)
+const asegurar = (intentos: number): void => {
+  if (pintar()) return
+  if (intentos < 120) {
+    window.setTimeout(() => asegurar(intentos + 1), 200)
   }
-  card = null
+}
+
+const arrancar = (): void => {
+  asegurar(0)
+  window.addEventListener('load', () => asegurar(0))
+  window.setTimeout(() => asegurar(0), 1500)
+  window.setTimeout(() => asegurar(0), 4000)
 }
 
 ecs.registerComponent({
   name: 'nota-permanente',
   add: () => {
-    const el = crearCard()
-    if (!el.parentNode) document.body.appendChild(el)
-  },
-  remove: () => {
-    quitarCard()
+    arrancar()
   },
 })
