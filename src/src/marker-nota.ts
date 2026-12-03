@@ -4,18 +4,18 @@ type Nota = { etiqueta: string; texto: string; url: string }
 
 const NOTAS: Record<string, Nota> = {
   Recurso_3: {
-    etiqueta: 'Diseño y comunicación visual',
-    texto: 'Aprenderás los fundamentos del diseño, la comunicación visual, el dibujo y la fotografía. Comenzarás a explorar cómo transformar tus ideas en imágenes y mensajes.',
+    etiqueta: 'Diseno y comunicacion visual',
+    texto: 'Aprenderas los fundamentos del diseno, la comunicacion visual, el dibujo y la fotografia. Comenzaras a explorar como transformar tus ideas en imagenes y mensajes.',
     url: '',
   },
   Recurso_4: {
-    etiqueta: 'Naturaleza e inspiración',
-    texto: 'Descubrirás cómo las formas, los colores y las estructuras de la naturaleza pueden inspirar proyectos creativos. Fortalecerás tus habilidades de dibujo, fotografía y diseño digital.',
+    etiqueta: 'Naturaleza e inspiracion',
+    texto: 'Descubriras como las formas, los colores y las estructuras de la naturaleza pueden inspirar proyectos creativos. Fortaleceras tus habilidades de dibujo, fotografia y diseno digital.',
     url: '',
   },
 }
 
-const cards: Record<number, HTMLDivElement> = {}
+const cards = new Map<string, HTMLDivElement>()
 
 const crearCard = (key: string): HTMLDivElement => {
   const nota: Nota = NOTAS[key] || { etiqueta: 'Nota', texto: '', url: '' }
@@ -39,23 +39,23 @@ const crearCard = (key: string): HTMLDivElement => {
 
   const titulo = document.createElement('div')
   titulo.textContent = nota.etiqueta
-  titulo.style.font = '600 15px/1.3 system-ui, sans-serif'
-  titulo.style.marginBottom = '6px'
+  titulo.style.font = '600 16px/1.3 system-ui, sans-serif'
+  titulo.style.marginBottom = '8px'
   el.appendChild(titulo)
 
   const cuerpo = document.createElement('div')
   cuerpo.textContent = nota.texto
-  cuerpo.style.marginBottom = nota.url ? '10px' : '0'
   el.appendChild(cuerpo)
 
   if (nota.url) {
     const link = document.createElement('a')
     link.href = nota.url
-    link.textContent = 'Ver más'
+    link.textContent = 'Ver mas'
     link.target = '_blank'
     link.rel = 'noopener noreferrer'
+    link.style.display = 'inline-block'
+    link.style.marginTop = '10px'
     link.style.color = '#a78bfa'
-    link.style.textDecoration = 'underline'
     el.appendChild(link)
   }
 
@@ -72,21 +72,21 @@ ecs.registerComponent({
     marcador: 'Recurso_3',
   },
   add: (world, component) => {
-    const eid = component.eid
-    const datos = component.schema as unknown as { marcador: string }
-    const key = String((datos && datos.marcador) || 'Recurso_3')
-    const previa = cards[eid]
+    const id: string = String(component.eid)
+    const key: string = component.schema.marcador || 'Recurso_3'
+    const previa = cards.get(id)
     if (previa) {
       previa.remove()
+      cards.delete(id)
     }
-    cards[eid] = crearCard(key)
+    cards.set(id, crearCard(key))
   },
   remove: (world, component) => {
-    const eid = component.eid
-    const el = cards[eid]
+    const id: string = String(component.eid)
+    const el = cards.get(id)
     if (el) {
       el.remove()
-      delete cards[eid]
+      cards.delete(id)
     }
   },
 })
