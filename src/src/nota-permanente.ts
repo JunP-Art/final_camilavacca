@@ -30,29 +30,32 @@ const crearCard = (): HTMLDivElement => {
 
   const link = document.createElement('a')
   link.href = URL_DESTINO
-  link.textContent = URL_DESTINO
+  link.textContent = 'udenar.edu.co/ocara/admisiones'
   link.target = '_blank'
   link.rel = 'noopener noreferrer'
-  link.style.color = '#9db8ff'
-  link.style.wordBreak = 'break-all'
+  link.style.color = '#a78bfa'
   link.style.textDecoration = 'underline'
-  link.style.pointerEvents = 'auto'
+  link.style.wordBreak = 'break-all'
   el.appendChild(link)
 
-  document.body.appendChild(el)
   card = el
   return el
+}
+
+const quitarCard = () => {
+  if (card && card.parentNode) {
+    card.parentNode.removeChild(card)
+  }
+  card = null
 }
 
 ecs.registerComponent({
   name: 'nota-permanente',
   add: () => {
-    crearCard()
+    const el = crearCard()
+    if (!el.parentNode) document.body.appendChild(el)
   },
   remove: () => {
-    if (card) {
-      card.remove()
-      card = null
-    }
+    quitarCard()
   },
 })

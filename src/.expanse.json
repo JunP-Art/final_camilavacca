@@ -2260,7 +2260,13 @@
           "direction": "back"
         }
       },
-      "components": {},
+      "components": {
+        "7736d238-2b63-4401-9dec-47606a8470af": {
+          "id": "7736d238-2b63-4401-9dec-47606a8470af",
+          "name": "nota-permanente",
+          "parameters": {}
+        }
+      },
       "geometry": null,
       "id": "ff0dd79c-fcf2-4461-b8c8-77785887a54c",
       "material": null,
